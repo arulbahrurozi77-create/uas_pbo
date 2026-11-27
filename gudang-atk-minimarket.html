@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gudang ATK Minimarket</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+<style>
+:root{--paper:#F5F8FD;--grid:#DCE5F4;--ink:#1D2B53;--muted:#5A6580;--line:#C3D0E8;--red:#D64550;--hl:#FFE66D;--hlink:#1D2B53;--card:#FFFFFF;--accent:#2F5BD8;--onaccent:#FFFFFF;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12192B;--grid:#1B2741;--ink:#E7EDFB;--muted:#9AA7C5;--line:#2C3B60;--red:#FF7C86;--hl:#F1D54A;--hlink:#1B2238;--card:#18213A;--accent:#8CAAFF;--onaccent:#10172B;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12192B;--grid:#1B2741;--ink:#E7EDFB;--muted:#9AA7C5;--line:#2C3B60;--red:#FF7C86;--hl:#F1D54A;--hlink:#1B2238;--card:#18213A;--accent:#8CAAFF;--onaccent:#10172B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 48px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;line-height:1.05}
+h2{font-size:1.15rem;font-weight:800}
+.lead{max-width:56ch;color:var(--muted);margin:10px 0 24px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.layout{grid-template-columns:1fr}}
+.sheet{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:18px 18px 8px 22px}
+.side{display:grid;gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px}
+.tag{display:inline-block;font:500 .78rem ui-monospace,Menlo,Consolas,monospace;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:600;padding:7px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:7px 10px;min-width:0}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tools input[type=search]{flex:1 1 150px}
+.btn{font:inherit;font-weight:600;padding:7px 12px;border-radius:4px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.add{display:grid;grid-template-columns:1fr 90px auto;gap:8px;margin-bottom:6px}
+@media (max-width:480px){.add{grid-template-columns:1fr 80px}.add .btn{grid-column:1/-1}}
+.status{min-height:1.5em;font-size:.92rem;color:var(--muted);margin:4px 0 10px}
+ul{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}
+.row .nm{flex:1;font-weight:600;overflow-wrap:anywhere}
+.qty{min-width:2.6ch;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;padding:0 4px}
+.qty.low{background:var(--hl);color:var(--hlink);border-radius:2px}
+.ic{width:32px;height:32px;padding:0;font-size:1.05rem}
+.small{font-size:.86rem;padding:5px 9px}
+.empty{padding:18px 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{border:1px solid var(--line);border-radius:3px;padding:1px 8px;font-size:.9rem;background:var(--paper)}
+.q li{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.q li:first-child .nm{font-weight:800}
+.q .nx{font-size:.8rem;background:var(--hl);color:var(--hlink);border-radius:2px;padding:0 5px}
+.q .gr{margin-left:auto;font-size:.82rem;color:var(--muted)}
+.note{font-size:.9rem;color:var(--muted);margin:8px 0 0}
+.report{margin-top:28px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:20px 22px}
+.report h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.05rem;margin:22px 0 6px}
+.report p,.report li{max-width:80ch}
+.report ul{list-style:disc;padding-left:20px}
+.report pre{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+footer{margin-top:22px;font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.status.flash{animation:fl .5s}@keyframes fl{from{background:var(--hl);color:var(--hlink)}to{background:transparent}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Gudang ATK<br>Minimarket</h1>
+  <p class="lead">Catat peralatan, perlengkapan, dan bahan alat tulis. Setiap panel memakai satu jenis Java Collection, jadi kamu bisa melihat cara kerjanya langsung.</p>
+
+  <div class="layout">
+    <section class="sheet" aria-labelledby="stok-h">
+      <h2 id="stok-h">Daftar stok <span class="tag">Map · TreeMap</span></h2>
+      <p class="note" style="margin:4px 0 12px">Nama barang adalah key, jadi tidak bisa ganda dan selalu terurut.</p>
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="tools">
+        <input type="search" id="cari" placeholder="Cari nama barang" aria-label="Cari nama barang">
+        <button class="btn" id="urut" type="button"></button>
+      </div>
+      <form class="add" id="form" autocomplete="off">
+        <input id="nama" placeholder="Nama barang baru" aria-label="Nama barang" required maxlength="40">
+        <input id="jml" type="number" min="1" value="1" aria-label="Jumlah">
+        <button class="btn pri" type="submit">Simpan barang</button>
+      </form>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <ul id="list"></ul>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="q-h">
+        <h2 id="q-h">Antrean beli <span class="tag">Queue · LinkedList</span></h2>
+        <ul class="q" id="queue"></ul>
+        <p class="note">Yang masuk pertama dibeli lebih dulu (FIFO).</p>
+        <button class="btn pri small" id="proses" type="button" style="margin-top:10px">Tandai dibeli (+10 stok)</button>
+      </section>
+      <section class="panel" aria-labelledby="l-h">
+        <h2 id="l-h">Catatan masuk <span class="tag">List · ArrayList</span></h2>
+        <div class="chips" id="log"></div>
+        <p class="note" id="logn"></p>
+      </section>
+      <section class="panel" aria-labelledby="s-h">
+        <h2 id="s-h">Nama unik <span class="tag">Set · TreeSet</span></h2>
+        <div class="chips" id="uniq"></div>
+        <p class="note" id="uniqn"></p>
+      </section>
+    </aside>
+  </div>
+  <footer>Data tersimpan di browser ini. <button class="btn small" id="reset" type="button">Kembalikan data awal</button></footer>
+</div>
+
+<script>
+const G=["Peralatan","Perlengkapan","Bahan"];
+const seed=()=>({stok:{Peralatan:{Pulpen:3,Pensil:20,Penggaris:10,Penghapus:30,Gunting:3,Stapler:4},Perlengkapan:{"Buku Tulis":50,"Kertas HVS":500,"Map Plastik":200,"Binder Clip":12},Bahan:{"Tinta Spidol":6,"Isi Staples":8,"Lem Kertas":25}},log:["Pulpen","Pensil","Penggaris","Penghapus","Pensil","Gunting","Penghapus"],queue:[{k:"Perlengkapan",n:"Buku Tulis"},{k:"Perlengkapan",n:"Kertas HVS"},{k:"Bahan",n:"Tinta Spidol"}]});
+let S=load()||seed(),tab="Peralatan",asc=true,q="";
+function load(){try{const r=localStorage.getItem("atk-minimarket");const d=r&&JSON.parse(r);return d&&d.stok&&d.log&&d.queue?d:null}catch(e){return null}}
+function save(){try{localStorage.setItem("atk-minimarket",JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cmp=(a,b)=>a.localeCompare(b,"id",{sensitivity:"base"});
+function say(t){const s=$("status");s.textContent=t;s.classList.remove("flash");void s.offsetWidth;s.classList.add("flash")}
+
+function render(){
+  $("tabs").innerHTML=G.map(g=>`<button role="tab" type="button" data-tab="${g}" aria-selected="${g===tab}">${g} (${Object.keys(S.stok[g]).length})</button>`).join("");
+  $("urut").textContent=asc?"Urut A–Z":"Urut Z–A";
+  let names=Object.keys(S.stok[tab]).sort(cmp);
+  if(!asc)names.reverse();
+  if(q)names=names.filter(n=>n.toLowerCase().includes(q.toLowerCase()));
+  $("list").innerHTML=names.length?names.map(n=>{const v=S.stok[tab][n];
+    return `<li class="row"><span class="nm">${esc(n)}</span>
+    <button class="btn ic" type="button" data-act="min" data-n="${esc(n)}" aria-label="Kurangi ${esc(n)}">−</button>
+    <span class="qty${v<=5?" low":""}" title="${v<=5?"Stok menipis":""}">${v}</span>
+    <button class="btn ic" type="button" data-act="plus" data-n="${esc(n)}" aria-label="Tambah ${esc(n)}">+</button>
+    <button class="btn small" type="button" data-act="que" data-n="${esc(n)}">Antre beli</button>
+    <button class="btn small" type="button" data-act="del" data-n="${esc(n)}" aria-label="Hapus ${esc(n)}">Hapus</button></li>`}).join(""):`<li class="empty">${q?"Tidak ada barang yang cocok dengan pencarian.":"Belum ada barang. Isi nama di atas lalu pilih Simpan barang."}</li>`;
+  $("queue").innerHTML=S.queue.length?S.queue.map((x,i)=>`<li><span class="nm">${esc(x.n)}</span>${i===0?'<span class="nx">berikutnya</span>':""}<span class="gr">${esc(x.k)}</span></li>`).join(""):'<li class="empty">Antrean kosong. Pilih Antre beli pada barang yang menipis.</li>';
+  $("proses").disabled=!S.queue.length;
+  const L=S.log,shown=L.slice(-24);
+  $("log").innerHTML=shown.map(n=>`<span class="chip">${esc(n)}</span>`).join("")||'<span class="empty">Belum ada catatan.</span>';
+  $("logn").textContent=`${L.length} catatan${L.length>24?" (24 terakhir ditampilkan)":""}. Nama yang sama boleh tercatat lebih dari sekali.`;
+  const U=[...new Set(L)].sort(cmp);
+  $("uniq").innerHTML=U.map(n=>`<span class="chip">${esc(n)}</span>`).join("")||'<span class="empty">Belum ada nama.</span>';
+  $("uniqn").textContent=`${L.length} catatan menjadi ${U.length} nama unik, terurut A–Z.`;
+  save();
+}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;q="";$("cari").value="";say("");render()}});
+$("cari").addEventListener("input",e=>{q=e.target.value.trim();render()});
+$("urut").addEventListener("click",()=>{asc=!asc;render()});
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const nama=$("nama").value.trim().replace(/\s+/g," ");
+  const jml=Math.max(1,parseInt($("jml").value,10)||1);
+  if(!nama){say("Isi nama barang dulu.");return}
+  const ada=Object.keys(S.stok[tab]).find(k=>k.toLowerCase()===nama.toLowerCase());
+  if(ada){S.stok[tab][ada]+=jml;S.log.push(ada);say(`“${ada}” sudah ada di ${tab}, jadi stoknya ditambah ${jml}.`)}
+  else{S.stok[tab][nama]=jml;S.log.push(nama);say(`“${nama}” disimpan di ${tab} dengan stok ${jml}.`)}
+  $("nama").value="";$("jml").value=1;$("nama").focus();render();
+});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const n=b.dataset.n,a=b.dataset.act,m=S.stok[tab];
+  if(a==="plus")m[n]++;
+  else if(a==="min")m[n]=Math.max(0,m[n]-1);
+  else if(a==="del"){delete m[n];say(`“${n}” dihapus dari ${tab}.`)}
+  else if(a==="que"){
+    if(S.queue.some(x=>x.k===tab&&x.n===n)){say(`“${n}” sudah ada di antrean beli.`)}
+    else{S.queue.push({k:tab,n});say(`“${n}” masuk antrean beli di urutan ${S.queue.length}.`)}
+  }
+  render();
+});
+$("proses").addEventListener("click",()=>{
+  const x=S.queue.shift();if(!x)return;
+  if(S.stok[x.k]&&x.n in S.stok[x.k]){S.stok[x.k][x.n]+=10;say(`“${x.n}” dibeli, stok ${x.k} bertambah 10.`)}
+  else say(`“${x.n}” dikeluarkan dari antrean karena sudah dihapus dari stok.`);
+  render();
+});
+$("reset").addEventListener("click",()=>{if(confirm("Kembalikan semua data ke contoh awal?")){S=seed();tab="Peralatan";say("Data dikembalikan ke contoh awal.");render()}});
+render();
+</script>
+</body>
+</html>
