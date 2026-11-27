@@ -37,7 +37,8 @@ input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid 
 @media (max-width:480px){.add{grid-template-columns:1fr 80px}.add .btn{grid-column:1/-1}}
 .status{min-height:1.5em;font-size:.92rem;color:var(--muted);margin:4px 0 10px}
 ul{list-style:none;margin:0;padding:0}
-.row{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:48px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (max-width:520px){.row .nm{flex:1 1 100%}.sheet{padding:14px 12px 6px 14px}.report{padding:16px 14px}}
 .row .nm{flex:1;font-weight:600;overflow-wrap:anywhere}
 .qty{min-width:2.6ch;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;padding:0 4px}
 .qty.low{background:var(--hl);color:var(--hlink);border-radius:2px}
